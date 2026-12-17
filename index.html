@@ -1,0 +1,401 @@
+HTML
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>롤체 유물 추천기</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #121826;
+      color: #f3f4f6;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .top-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: #f9fafb;
+      font-size: 15px;
+    }
+    a.guide-link {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .card {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+    }
+    .tier {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-right: 6px;
+      background: #374151;
+    }
+    .tier-S { background: #dc2626; }
+    .tier-A { background: #d97706; }
+    .tier-B { background: #2563eb; }
+    .tier-C { background: #4b5563; }
+    .tier-X { background: #7f1d1d; }
+    ul {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+    .match-champ {
+      color: #fde047;
+    }
+    .warning {
+      margin: 8px 0 0 0;
+      color: #fca5a5;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>롤체 유물 추천기</h1>
+
+  <div class="top-bar">
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="유물 이름, 줄임말, 챔피언 이름 (예: 거드라, 카이사, 잭스)"
+      oninput="searchArtifact()"
+    >
+    <a
+      class="guide-link"
+      href="https://lolchess.gg/items/set19?ui=guide&type=artifact&hl=ko"
+      target="_blank"
+    >
+      롤체지지 유물 가이드
+    </a>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    const tierOrder = {
+      "S티어": 1,
+      "A티어": 2,
+      "B티어": 3,
+      "C티어": 4,
+      "비추천 (피하기)": 5
+    };
+
+    const tierClassMap = {
+      "S티어": "tier-S",
+      "A티어": "tier-A",
+      "B티어": "tier-B",
+      "C티어": "tier-C",
+      "비추천 (피하기)": "tier-X"
+    };
+
+    // 두 영상(실력과운 12/11 + 하논코치 12/6) 교차 검증 데이터
+    const artifactData = [
+      {
+        name: "역병의 보석",
+        aliases: ["역병"],
+        tier: "S티어",
+        builds: [
+          { champion: "세라핀 (1순위, 평균 2.9등)", items: ["공허의 지팡이(공지)", "모렐로노미콘"] },
+          { champion: "멜", items: ["공허의 지팡이(공지)", "모렐로노미콘"] },
+          { champion: "레나타 / 아리 / 릴리아 (영웅 증강)", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "거대한 히드라",
+        aliases: ["거드라"],
+        tier: "S티어",
+        builds: [
+          { champion: "카이사 (1순위)", items: ["구인수의 격노검", "크라켄의 학살자"] },
+          { champion: "그레이브즈(그브) (2순위)", items: ["스테락의 도전", "정의의 손길"] },
+          { champion: "애쉬 / 베인", items: [] }
+        ],
+        warning: "베인은 구르는 딜로스가 있어 카이사·그브보다 효율이 낮아요."
+      },
+      {
+        name: "지평선의 초점",
+        aliases: ["지평선"],
+        tier: "S티어",
+        builds: [
+          { champion: "알리스타", items: ["수행 (영상 언급 템/증강)"] },
+          { champion: "아무무", items: ["가고일 돌갑옷"] }
+        ],
+        warning: "알리스타는 상대 딜러 배치 저격을 못 하면 효율이 크게 떨어져요."
+      },
+      {
+        name: "리치베인",
+        aliases: ["리치"],
+        tier: "A티어",
+        builds: [
+          { champion: "잭스 (1순위)", items: ["쇼진의 창", "피바라기"] },
+          { champion: "이블린 / 직스 / 로크", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "새벽 심장",
+        aliases: ["새심"],
+        tier: "A티어",
+        builds: [
+          { champion: "잭스 (1순위)", items: ["거인의 결의", "피바라기"] },
+          { champion: "아리", items: ["보석 건틀릿 (필수)"] },
+          { champion: "이블린 / 룰루 / 블라디미르 / 키아나", items: [] }
+        ],
+        warning: "아리는 보석 건틀릿과 꼭 같이 주세요."
+      },
+      {
+        name: "스태틱의 단검",
+        aliases: ["스태틱"],
+        tier: "A티어",
+        builds: [
+          { champion: "직스 / 케일", items: ["구인수의 격노검", "보석 건틀릿"] }
+        ],
+        warning: "베인 같은 AD 평타 딜러에게 주면 등수가 많이 떨어져요."
+      },
+      {
+        name: "황금 징수의 총",
+        aliases: ["징총"],
+        tier: "A티어",
+        builds: [
+          { champion: "비에고 / 애쉬 / 진 / 징크스 / 드레이븐 (AD 범용)", items: ["무한의 대검 (기본)"] },
+          { champion: "키아나", items: ["밤의 끝자락", "정의의 손길"] }
+        ],
+        warning: "키아나는 이미 크리가 터져서 인피 대신 밤끝 + 정손을 주세요."
+      },
+      {
+        name: "도박꾼의 칼날",
+        aliases: ["도칼"],
+        tier: "A티어",
+        builds: [
+          { champion: "카이사 (1순위) / 트페 / 징크스 / 직스 / 베인", items: ["구인수의 격노검 (기본)"] }
+        ],
+        warning: ""
+      },
+      {
+        name: "지옥불 손도끼",
+        aliases: ["지옥불", "손도끼"],
+        tier: "A티어",
+        builds: [
+          { champion: "그레이브즈(그브) 전용", items: ["스테락의 도전", "정의의 손길"] }
+        ],
+        warning: "바이, 요네 같은 브루저에게 주면 등수가 떨어져요."
+      },
+      {
+        name: "승천의 부적",
+        aliases: ["승천"],
+        tier: "A티어",
+        builds: [
+          { champion: "잭스", items: ["피바라기 (필수)"] },
+          { champion: "베인", items: ["구인수의 격노검", "크라켄의 학살자"] },
+          { champion: "세라핀", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "은빛 여명",
+        aliases: ["여명"],
+        tier: "B티어",
+        builds: [
+          { champion: "세나 (핵심 추천) / 키아나 / 드레이븐 / 이즈리얼 / 세트 (영웅 증강)", items: ["푸른 파수꾼(블루) 필수"] }
+        ],
+        warning: "진(평균 1.8등 하락), 그브에게는 절대 주지 마세요. 블루 없이 쓰면 효율이 크게 떨어져요."
+      },
+      {
+        name: "명멸검",
+        aliases: ["명멸"],
+        tier: "B티어",
+        builds: [
+          { champion: "직스 / 애쉬 / 카이사", items: [] }
+        ],
+        warning: "진에게 주면 등수가 많이 떨어져요."
+      },
+      {
+        name: "생선 대가리",
+        aliases: ["생대"],
+        tier: "B티어",
+        builds: [
+          { champion: "키아나 / 비에고 / 진", items: [] }
+        ],
+        warning: "베인에게 주면 등수가 떨어져요."
+      },
+      {
+        name: "마법사의 최후",
+        aliases: ["마최"],
+        tier: "B티어",
+        builds: [
+          { champion: "트페 / 잭스", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "영원한 서약",
+        aliases: ["서약"],
+        tier: "B티어",
+        builds: [
+          { champion: "룰루 / 아리", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "마나무네",
+        aliases: ["마나"],
+        tier: "B티어",
+        builds: [
+          { champion: "이블린 / 티모 / 아리", items: ["보석 건틀릿 (추천)"] }
+        ],
+        warning: ""
+      },
+      {
+        name: "라이트실드 문장",
+        aliases: ["라실"],
+        tier: "B티어",
+        builds: [
+          { champion: "나서스 / 렐 / 그라가스 (메인 탱커)", items: ["가고일 돌갑옷"] }
+        ],
+        warning: ""
+      },
+      {
+        name: "거물의 갑옷",
+        aliases: ["거물"],
+        tier: "B티어",
+        builds: [
+          { champion: "쉬바나 / 애니 (메인 탱커)", items: ["가고일 돌갑옷"] }
+        ],
+        warning: "릴리아, 일라오이, 나서스에게 주면 등수가 떨어져요."
+      },
+      {
+        name: "공허 건틀릿 (C티어 탱커 유물)",
+        aliases: ["탱커", "공허", "건틀릿"],
+        tier: "C티어",
+        builds: [
+          { champion: "문도 (평균 0.8등 상승) / 애니 / 코부코", items: ["가고일 돌갑옷"] }
+        ],
+        warning: "레오나, 가렌에게 탱커 유물을 주면 등수가 떨어져요."
+      },
+      {
+        name: "방한 장갑",
+        aliases: ["방한"],
+        tier: "C티어",
+        builds: [
+          { champion: "누누 / 모데카이저 / 키아나", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "고속 연사포",
+        aliases: ["고연포"],
+        tier: "C티어",
+        builds: [
+          { champion: "키아나", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "루덴의 폭풍",
+        aliases: ["루덴"],
+        tier: "C티어",
+        builds: [
+          { champion: "카서스 / 키아나 / 이블린", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "삼위일체 / 죽음의 저항 / 존야의 역설 / 금지된 우상",
+        aliases: ["삼위일체", "죽저", "죽음의 저항", "존야", "금지된 우상", "금우"],
+        tier: "비추천 (피하기)",
+        builds: [],
+        warning: "최신 통계(실력과운 12/11) 기준 등수가 오른 챔피언이 없어 웬만하면 고르지 않는 것을 추천해요."
+      }
+    ];
+
+    function searchArtifact() {
+      const keyword = document.getElementById("searchInput").value.trim();
+      const resultBox = document.getElementById("result");
+
+      if (!keyword) {
+        resultBox.innerHTML = "<p>유물 이름(거드라, 징총) 또는 챔피언 이름(카이사, 잭스, 세라핀)을 입력해 봐.</p>";
+        return;
+      }
+
+      const matches = artifactData
+        .filter(item => {
+          const matchName = item.name.includes(keyword);
+          const matchAlias = item.aliases && item.aliases.some(alias => alias.includes(keyword));
+          const matchChampion = item.builds && item.builds.some(b => b.champion.includes(keyword));
+          return matchName || matchAlias || matchChampion;
+        })
+        .sort((a, b) => (tierOrder[a.tier] || 99) - (tierOrder[b.tier] || 99));
+
+      if (matches.length === 0) {
+        resultBox.innerHTML =
+          "<p>일치하는 유물이나 챔피언이 없어. 오른쪽 '롤체지지 유물 가이드'에서 확인해 봐!</p>";
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(artifact => {
+        const tierClass = tierClassMap[artifact.tier] || "";
+
+        const buildLines = artifact.builds.length > 0
+          ? artifact.builds.map(b => {
+              const itemsText = b.items.length > 0 ? b.items.join(" + ") : "영상에서 나머지 템 미언급";
+              const isChampMatch = b.champion.includes(keyword);
+              const champHtml = isChampMatch
+                ? "<b class='match-champ'>" + b.champion + " (검색 일치)</b>"
+                : "<b>" + b.champion + "</b>";
+              return "<li>" + champHtml + " : " + itemsText + "</li>";
+            }).join("")
+          : "<li>추천 챔피언 없음</li>";
+
+        const warningLine = artifact.warning
+          ? "<p class='warning'>주의: " + artifact.warning + "</p>"
+          : "";
+
+        return (
+          "<div class='card'>" +
+            "<h3><span class='tier " + tierClass + "'>" + artifact.tier + "</span>" + artifact.name + "</h3>" +
+            "<ul>" + buildLines + "</ul>" +
+            warningLine +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    searchArtifact();
+  </script>
+</body>
+</html>
