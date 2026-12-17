@@ -408,4 +408,486 @@
         name: "스태틱의 단검",
         aliases: ["스태틱"],
         tier: "A티어",
-        builds:
+        builds: [
+          { champion: "직스 / 케일", items: ["구인수의 격노검", "보석 건틀릿"] }
+        ],
+        warning: "베인 같은 AD 평타 딜러에게 주면 등수가 많이 떨어져요."
+      },
+      {
+        name: "황금 징수의 총",
+        aliases: ["징총"],
+        tier: "A티어",
+        builds: [
+          { champion: "비에고 / 애쉬 / 진 / 징크스 / 드레이븐 (AD 범용)", items: ["무한의 대검 (기본)"] },
+          { champion: "키아나", items: ["밤의 끝자락", "정의의 손길"] }
+        ],
+        warning: "키아나는 이미 크리가 터져서 인피 대신 밤끝 + 정손을 주세요."
+      },
+      {
+        name: "도박꾼의 칼날",
+        aliases: ["도칼"],
+        tier: "A티어",
+        builds: [
+          { champion: "카이사 (1순위) / 트페 / 징크스 / 직스 / 베인", items: ["구인수의 격노검 (기본)"] }
+        ],
+        warning: ""
+      },
+      {
+        name: "지옥불 손도끼",
+        aliases: ["지옥불", "손도끼"],
+        tier: "A티어",
+        builds: [
+          { champion: "그레이브즈(그브) 전용", items: ["스테락의 도전", "정의의 손길"] }
+        ],
+        warning: "바이, 요네 같은 브루저에게 주면 등수가 떨어져요."
+      },
+      {
+        name: "승천의 부적",
+        aliases: ["승천"],
+        tier: "A티어",
+        builds: [
+          { champion: "잭스", items: ["피바라기 (필수)"] },
+          { champion: "베인", items: ["구인수의 격노검", "크라켄의 학살자"] },
+          { champion: "세라핀", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "은빛 여명",
+        aliases: ["여명"],
+        tier: "B티어",
+        builds: [
+          { champion: "세나 (핵심 추천) / 키아나 / 드레이븐 / 이즈리얼 / 세트 (영웅 증강)", items: ["푸른 파수꾼(블루) 필수"] }
+        ],
+        warning: "진(평균 1.8등 하락), 그브에게는 절대 주지 마세요. 블루 없이 쓰면 효율이 크게 떨어져요."
+      },
+      {
+        name: "명멸검",
+        aliases: ["명멸"],
+        tier: "B티어",
+        builds: [
+          { champion: "직스 / 애쉬 / 카이사", items: [] }
+        ],
+        warning: "진에게 주면 등수가 많이 떨어져요."
+      },
+      {
+        name: "생선 대가리",
+        aliases: ["생대"],
+        tier: "B티어",
+        builds: [
+          { champion: "키아나 / 비에고 / 진", items: [] }
+        ],
+        warning: "베인에게 주면 등수가 떨어져요."
+      },
+      {
+        name: "마법사의 최후",
+        aliases: ["마최"],
+        tier: "B티어",
+        builds: [
+          { champion: "트페 / 잭스", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "영원한 서약",
+        aliases: ["서약"],
+        tier: "B티어",
+        builds: [
+          { champion: "룰루 / 아리", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "마나무네",
+        aliases: ["마나"],
+        tier: "B티어",
+        builds: [
+          { champion: "이블린 / 티모 / 아리", items: ["보석 건틀릿 (추천)"] }
+        ],
+        warning: ""
+      },
+      {
+        name: "라이트실드 문장",
+        aliases: ["라실"],
+        tier: "B티어",
+        builds: [
+          { champion: "나서스 / 렐 / 그라가스 (메인 탱커)", items: ["가고일 돌갑옷"] }
+        ],
+        warning: ""
+      },
+      {
+        name: "거물의 갑옷",
+        aliases: ["거물"],
+        tier: "B티어",
+        builds: [
+          { champion: "쉬바나 / 애니 (메인 탱커)", items: ["가고일 돌갑옷"] }
+        ],
+        warning: "릴리아, 일라오이, 나서스에게 주면 등수가 떨어져요."
+      },
+      {
+        name: "공허 건틀릿 (C티어 탱커 유물)",
+        aliases: ["탱커", "공허", "건틀릿"],
+        tier: "C티어",
+        builds: [
+          { champion: "문도 (평균 0.8등 상승) / 애니 / 코부코", items: ["가고일 돌갑옷"] }
+        ],
+        warning: "레오나, 가렌에게 탱커 유물을 주면 등수가 떨어져요."
+      },
+      {
+        name: "방한 장갑",
+        aliases: ["방한"],
+        tier: "C티어",
+        builds: [
+          { champion: "누누 / 모데카이저 / 키아나", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "고속 연사포",
+        aliases: ["고연포"],
+        tier: "C티어",
+        builds: [
+          { champion: "키아나", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "루덴의 폭풍",
+        aliases: ["루덴"],
+        tier: "C티어",
+        builds: [
+          { champion: "카서스 / 키아나 / 이블린", items: [] }
+        ],
+        warning: ""
+      },
+      {
+        name: "삼위일체 / 죽음의 저항 / 존야의 역설 / 금지된 우상",
+        aliases: ["삼위일체", "죽저", "죽음의 저항", "존야", "금지된 우상", "금우"],
+        tier: "비추천 (피하기)",
+        builds: [],
+        warning: "최신 통계 기준 등수가 오른 챔피언이 없어 웬만하면 고르지 않는 것을 추천해요."
+      }
+    ];
+
+    // 조합별 유물 추천 데이터
+    const compData = [
+      {
+        name: "잭스 세라핀",
+        tier: "1티어",
+        picks: [
+          { champion: "잭스", artifacts: ["새벽 심장", "리치베인", "승천의 부적", "마법사의 최후"] },
+          { champion: "세라핀", artifacts: ["역병의 보석"] }
+        ],
+        note: "잘 쓰는 유물이 많아 유물 증강을 골라도 손해 볼 일이 거의 없어요.",
+        warning: ""
+      },
+      {
+        name: "카이사 드레이븐",
+        tier: "1티어",
+        picks: [
+          { champion: "카이사", artifacts: ["거대한 히드라(거드라)", "도박꾼의 칼날(도칼)", "명멸검"] },
+          { champion: "드레이븐", artifacts: ["은빛 여명", "황금 징수의 총(징총)"] }
+        ],
+        note: "유물 증강과 궁합이 좋은 1티어 조합이에요.",
+        warning: ""
+      },
+      {
+        name: "그브 베인",
+        tier: "1티어",
+        picks: [
+          { champion: "그레이브즈(그브)", artifacts: ["거대한 히드라(거드라)", "지옥불 손도끼"] },
+          { champion: "베인", artifacts: ["거대한 히드라(거드라)", "승천의 부적", "도박꾼의 칼날(도칼)"] }
+        ],
+        note: "",
+        warning: "베인은 스태틱처럼 안 맞는 유물이 꽤 있어 유물은 그브에게 주는 게 더 편해요."
+      },
+      {
+        name: "키아나 리롤",
+        tier: "1티어",
+        picks: [
+          { champion: "키아나", artifacts: ["생선 대가리", "은빛 여명", "황금 징수의 총(징총)", "고속 연사포(고연포)", "방한 장갑"] }
+        ],
+        note: "유효 유물이 5개나 돼서 유물 증강과 가장 잘 맞는 덱이에요.",
+        warning: ""
+      },
+      {
+        name: "애쉬 리롤",
+        tier: "1티어",
+        picks: [
+          { champion: "애쉬", artifacts: ["거대한 히드라(거드라)", "황금 징수의 총(징총)", "명멸검"] },
+          { champion: "룰루", artifacts: ["영원한 서약", "새벽 심장"] }
+        ],
+        note: "",
+        warning: ""
+      },
+      {
+        name: "세나 (은빛 여명 특화)",
+        tier: "1티어",
+        picks: [
+          { champion: "세나", artifacts: ["은빛 여명 + 푸른 파수꾼(블루) 필수"] }
+        ],
+        note: "은빛 여명 + 블루 조합 시 최상위급 효율을 내는 조합이에요.",
+        warning: "은빛 여명과 블루가 없으면 효율이 크게 떨어져요."
+      },
+      {
+        name: "아리",
+        tier: "2티어",
+        picks: [
+          { champion: "아리", artifacts: ["새벽 심장(새심)", "마나무네", "역병의 보석", "영원한 서약"] }
+        ],
+        note: "",
+        warning: "알룬에게 새벽 심장이나 마나무네를 주면 등수가 오히려 떨어지니 꼭 아리에게 주세요."
+      },
+      {
+        name: "진",
+        tier: "2티어",
+        picks: [
+          { champion: "진", artifacts: ["황금 징수의 총(징총)", "생선 대가리"] }
+        ],
+        note: "",
+        warning: "은빛 여명, 명멸검은 진에게 주면 등수가 많이 떨어져요."
+      },
+      {
+        name: "하이퍼팝 리롤",
+        tier: "2티어",
+        picks: [
+          { champion: "직스", artifacts: ["스태틱의 단검", "리치베인", "명멸검", "도박꾼의 칼날(도칼)"] }
+        ],
+        note: "",
+        warning: ""
+      },
+      {
+        name: "오로라 로크",
+        tier: "3티어",
+        picks: [
+          { champion: "로크", artifacts: ["리치베인"] }
+        ],
+        note: "",
+        warning: "유효 유물이 1개뿐이라 유물 증강은 웬만하면 넘기는 것을 추천해요."
+      },
+      {
+        name: "재즈 케일",
+        tier: "3티어",
+        picks: [
+          { champion: "케일", artifacts: ["스태틱의 단검"] }
+        ],
+        note: "",
+        warning: "유효 유물이 1개뿐이라 유물 증강은 웬만하면 넘기는 것을 추천해요."
+      }
+    ];
+
+    // 찬란한 아이템 데이터 (정렬용 내부 수치만 유지하고 화면에는 순위 + 추천 챔피언만 깔끔하게 표시)
+    const radiantData = [
+      { name: "찬란한 도적의 장갑", aliases: ["도장", "도적"], tier: "최상위", avgRank: 4.04, winRate: 15.29, champs: "파이크, 로크, 스미치" },
+      { name: "찬란한 정의의 손길", aliases: ["정손", "정의"], tier: "최상위", avgRank: 4.10, winRate: 15.87, champs: "키아나, 그레이브즈, 잭스" },
+      { name: "찬란한 밤의 끝자락", aliases: ["밤끝"], tier: "최상위", avgRank: 4.09, winRate: 16.83, champs: "키아나, 그레이브즈, 비에고" },
+      { name: "찬란한 무한의 대검", aliases: ["인피", "무대"], tier: "최상위", avgRank: 4.18, winRate: 16.09, champs: "진, 징크스, 제리" },
+      { name: "찬란한 거인의 결의", aliases: ["거결"], tier: "조건부", avgRank: 4.08, winRate: 20.09, champs: "잭스, 그레이브즈, 브라이어", warning: "잭스 같은 핵심 캐리에 줄 때만 효율이 높아요." },
+      { name: "찬란한 스테락의 도전", aliases: ["스테락"], tier: "상위", avgRank: 4.08, winRate: 16.64, champs: "그레이브즈, 가렌, 키아나" },
+      { name: "찬란한 거인 학살자", aliases: ["거학"], tier: "상위", avgRank: 4.09, winRate: 14.05, champs: "진, 베인, 케일" },
+      { name: "찬란한 피바라기", aliases: ["피바"], tier: "상위", avgRank: 4.17, winRate: 19.48, champs: "잭스, 그레이브즈, 모데카이저" },
+      { name: "찬란한 쇼진의 창", aliases: ["쇼진"], tier: "상위", avgRank: 4.21, winRate: 18.57, champs: "잭스, 아리, 제리" },
+      { name: "찬란한 푸른 파수꾼", aliases: ["블루"], tier: "상위", avgRank: 4.16, winRate: 18.09, champs: "아리, 오로라, 세라핀" },
+      { name: "찬란한 이온 충격기", aliases: ["이온"], tier: "상위", avgRank: 4.14, winRate: 17.05, champs: "나서스, 로크, 파이크" },
+      { name: "찬란한 구인수의 격노검", aliases: ["구인수"], tier: "조건부", avgRank: 4.16, winRate: 12.60, champs: "베인, 케일, 징크스" },
+      { name: "찬란한 가고일 돌갑옷", aliases: ["가고일"], tier: "후순위", avgRank: 4.42, winRate: 12.25, champs: "쓰레쉬, 요릭, 코부코", warning: "가능하면 공격·브루저 템을 우선 고르세요." },
+      { name: "찬란한 워모그의 갑옷", aliases: ["워모그"], tier: "후순위", avgRank: 4.45, winRate: 12.13, champs: "쓰레쉬, 요릭, 자크", warning: "다른 상위 찬란템보다 효율이 낮아요." },
+      { name: "찬란한 크라운가드", aliases: ["크라운"], tier: "후순위", avgRank: 4.79, winRate: 9.76, champs: "쓰레쉬, 자크, 애니", warning: "웬만하면 피하는 것을 추천해요." }
+    ];
+
+    function switchTab(tab, clickedBtn) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      document.getElementById("artifactTab").classList.toggle("hidden", tab !== "artifact");
+      document.getElementById("compTab").classList.toggle("hidden", tab !== "comp");
+      document.getElementById("radiantTab").classList.toggle("hidden", tab !== "radiant");
+
+      if (tab === "comp") renderComps();
+      if (tab === "radiant") renderRadiant();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      searchArtifact();
+    }
+
+    function clearCompSearch() {
+      document.getElementById("compSearchInput").value = "";
+      renderComps();
+    }
+
+    function clearRadiantSearch() {
+      document.getElementById("radiantSearchInput").value = "";
+      renderRadiant();
+    }
+
+    function setTierFilter(tier, clickedBtn) {
+      selectedTier = tier;
+      document.querySelectorAll(".filter-btn[data-group='artifact']").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      searchArtifact();
+    }
+
+    function setCompTierFilter(tier, clickedBtn) {
+      selectedCompTier = tier;
+      document.querySelectorAll(".filter-btn[data-group='comp']").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      renderComps();
+    }
+
+    function setRadiantFilter(tier, clickedBtn) {
+      selectedRadiantTier = tier;
+      document.querySelectorAll(".filter-btn[data-group='radiant']").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      renderRadiant();
+    }
+
+    function setRadiantSort(sortKey, clickedBtn) {
+      selectedRadiantSort = sortKey;
+      document.querySelectorAll(".sort-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      renderRadiant();
+    }
+
+    function searchArtifact() {
+      const keyword = document.getElementById("searchInput").value.trim();
+      const resultBox = document.getElementById("result");
+
+      const matches = artifactData
+        .filter(item => {
+          const matchTier = selectedTier === "전체" || item.tier === selectedTier;
+          if (!matchTier) return false;
+          if (!keyword) return true;
+
+          const matchName = item.name.includes(keyword);
+          const matchAlias = item.aliases && item.aliases.some(alias => alias.includes(keyword));
+          const matchChampion = item.builds && item.builds.some(b => b.champion.includes(keyword));
+          return matchName || matchAlias || matchChampion;
+        })
+        .sort((a, b) => (tierOrder[a.tier] || 99) - (tierOrder[b.tier] || 99));
+
+      if (matches.length === 0) {
+        resultBox.innerHTML =
+          "<p>조건에 맞는 유물이나 챔피언이 없어. 티어를 '전체'로 바꾸거나 '롤체지지 유물'에서 확인해 봐!</p>";
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(artifact => {
+        const tierClass = tierClassMap[artifact.tier] || "";
+
+        const buildLines = artifact.builds.length > 0
+          ? artifact.builds.map(b => {
+              const itemsText = b.items.length > 0 ? b.items.join(" + ") : "영상에서 나머지 템 미언급";
+              const isChampMatch = keyword && b.champion.includes(keyword);
+              const champHtml = isChampMatch
+                ? "<b class='match-champ'>" + b.champion + " (검색 일치)</b>"
+                : "<b>" + b.champion + "</b>";
+              return "<li>" + champHtml + " : " + itemsText + "</li>";
+            }).join("")
+          : "<li>추천 챔피언 없음</li>";
+
+        const warningLine = artifact.warning
+          ? "<p class='warning'>주의: " + artifact.warning + "</p>"
+          : "";
+
+        return (
+          "<div class='card'>" +
+            "<h3><span class='tier " + tierClass + "'>" + artifact.tier + "</span>" + artifact.name + "</h3>" +
+            "<ul>" + buildLines + "</ul>" +
+            warningLine +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function renderComps() {
+      const keyword = document.getElementById("compSearchInput").value.trim();
+      const resultBox = document.getElementById("compResult");
+
+      const matches = compData.filter(comp => {
+        const matchTier = selectedCompTier === "전체" || comp.tier === selectedCompTier;
+        if (!matchTier) return false;
+        if (!keyword) return true;
+
+        const matchName = comp.name.includes(keyword);
+        const matchPick = comp.picks.some(p =>
+          p.champion.includes(keyword) || p.artifacts.some(a => a.includes(keyword))
+        );
+        return matchName || matchPick;
+      });
+
+      if (matches.length === 0) {
+        resultBox.innerHTML = "<p>조건에 맞는 조합이 없어. 티어를 '전체'로 바꿔 봐!</p>";
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(comp => {
+        const tierClass = compTierClassMap[comp.tier] || "";
+
+        const pickLines = comp.picks.map(p =>
+          "<li><b>" + p.champion + "</b> : " + p.artifacts.join(", ") + "</li>"
+        ).join("");
+
+        const noteLine = comp.note ? "<p class='note'>참고: " + comp.note + "</p>" : "";
+        const warningLine = comp.warning ? "<p class='warning'>주의: " + comp.warning + "</p>" : "";
+
+        return (
+          "<div class='card'>" +
+            "<h3><span class='tier " + tierClass + "'>" + comp.tier + "</span>" + comp.name + "</h3>" +
+            "<ul>" + pickLines + "</ul>" +
+            noteLine +
+            warningLine +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function renderRadiant() {
+      const keyword = document.getElementById("radiantSearchInput").value.trim();
+      const resultBox = document.getElementById("radiantResult");
+
+      const matches = radiantData
+        .filter(item => {
+          const matchTier = selectedRadiantTier === "전체" || item.tier === selectedRadiantTier;
+          if (!matchTier) return false;
+          if (!keyword) return true;
+
+          return (
+            item.name.includes(keyword) ||
+            (item.aliases && item.aliases.some(a => a.includes(keyword))) ||
+            item.champs.includes(keyword)
+          );
+        })
+        .sort((a, b) => {
+          if (selectedRadiantSort === "win") {
+            return b.winRate - a.winRate;
+          }
+          return a.avgRank - b.avgRank;
+        });
+
+      if (matches.length === 0) {
+        resultBox.innerHTML = "<p>조건에 맞는 찬란한 아이템이나 챔피언이 없어.</p>";
+        return;
+      }
+
+      resultBox.innerHTML = matches.map((item, idx) => {
+        const tierClass = radiantTierClassMap[item.tier] || "";
+        const warningLine = item.warning ? "<p class='warning'>주의: " + item.warning + "</p>" : "";
+
+        return (
+          "<div class='card'>" +
+            "<h3><span class='rank'>" + (idx + 1) + "위</span><span class='tier " + tierClass + "'>" + item.tier + "</span>" + item.name + "</h3>" +
+            "<p class='champ-line'>추천 챔피언: <b>" + item.champs + "</b></p>" +
+            warningLine +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    searchArtifact();
+    renderComps();
+    renderRadiant();
+  </script>
+</body>
+</html>
