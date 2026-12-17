@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>롤체 유물 추천기</title>
+  <title>롤체 유물 · 찬란템 추천기</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,17 +22,17 @@
     }
     .tab-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
     }
     .tab-btn {
       flex: 1;
-      padding: 11px 12px;
+      padding: 11px 8px;
       border-radius: 8px;
       border: 1px solid #374151;
       background: #1f2937;
       color: #d1d5db;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -88,7 +88,7 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     .filter-btn {
       padding: 8px 12px;
@@ -103,6 +103,21 @@
       background: #3b82f6;
       border-color: #3b82f6;
       color: #ffffff;
+      font-weight: bold;
+    }
+    .sort-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #111827;
+      color: #fde047;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sort-btn.active {
+      background: #854d0e;
+      border-color: #fde047;
+      color: #fef9c3;
       font-weight: bold;
     }
     .card {
@@ -141,6 +156,18 @@
     .match-champ {
       color: #fde047;
     }
+    .stat-line {
+      margin: 4px 0;
+      color: #e5e7eb;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .sub-stat {
+      margin: 2px 0;
+      color: #9ca3af;
+      font-size: 13px;
+      line-height: 1.4;
+    }
     .note {
       margin: 8px 0 0 0;
       color: #93c5fd;
@@ -150,6 +177,13 @@
       margin: 8px 0 0 0;
       color: #fca5a5;
       font-size: 14px;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.5;
+      text-align: center;
     }
     .hidden {
       display: none;
@@ -165,19 +199,24 @@
       .search-wrap, a.guide-link {
         width: 100%;
       }
-      .filter-btn {
+      .filter-btn, .sort-btn {
         flex: 1 1 auto;
         text-align: center;
+      }
+      .tab-btn {
+        font-size: 12px;
+        padding: 10px 4px;
       }
     }
   </style>
 </head>
 <body>
-  <h1>롤체 유물 추천기</h1>
+  <h1>롤체 유물 · 찬란템 추천기</h1>
 
   <div class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('artifact', this)">유물 / 챔피언 검색</button>
-    <button class="tab-btn" onclick="switchTab('comp', this)">조합별 유물 추천</button>
+    <button class="tab-btn active" onclick="switchTab('artifact', this)">유물 검색</button>
+    <button class="tab-btn" onclick="switchTab('comp', this)">조합별 유물</button>
+    <button class="tab-btn" onclick="switchTab('radiant', this)">찬란한 아이템</button>
   </div>
 
   <!-- 탭 1: 유물 / 챔피언 검색 -->
@@ -197,7 +236,7 @@
         href="https://lolchess.gg/items/set19?ui=guide&type=artifact&hl=ko"
         target="_blank"
       >
-        롤체지지 유물 가이드
+        롤체지지 유물
       </a>
     </div>
 
@@ -237,9 +276,53 @@
     <div id="compResult"></div>
   </div>
 
+  <!-- 탭 3: 찬란한 아이템 (교차검증) -->
+  <div id="radiantTab" class="hidden">
+    <div class="top-bar">
+      <div class="search-wrap">
+        <input
+          id="radiantSearchInput"
+          type="text"
+          placeholder="찬란템, 줄임말, 챔피언 (예: 도장, 정손, 잭스)"
+          oninput="renderRadiant()"
+        >
+        <button class="clear-btn" onclick="clearRadiantSearch()">✕</button>
+      </div>
+      <a
+        class="guide-link"
+        href="https://lolchess.gg/items/set19?type=radiant"
+        target="_blank"
+      >
+        롤체지지 찬란템
+      </a>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-group="radiant" onclick="setRadiantFilter('전체', this)">전체</button>
+      <button class="filter-btn" data-group="radiant" onclick="setRadiantFilter('최상위', this)">최상위</button>
+      <button class="filter-btn" data-group="radiant" onclick="setRadiantFilter('상위', this)">상위</button>
+      <button class="filter-btn" data-group="radiant" onclick="setRadiantFilter('조건부', this)">조건부</button>
+      <button class="filter-btn" data-group="radiant" onclick="setRadiantFilter('후순위', this)">후순위</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="sort-btn active" data-sort="rank" onclick="setRadiantSort('rank', this)">평균 등수순</button>
+      <button class="sort-btn" data-sort="win" onclick="setRadiantSort('win', this)">1등 승률순</button>
+    </div>
+
+    <div id="radiantResult"></div>
+  </div>
+
+  <p class="footer">
+    시즌 19 기준 · 유물: 실력과운(12/11) + 하논코치(12/6) 교차검증<br>
+    찬란한 아이템: 롤체지지/DAK.GG(19.1c 에메+) + OP.GG + SeeMeta(19.2 소표본) 교차검증
+  </p>
+
   <script>
     let selectedTier = "전체";
     let selectedCompTier = "전체";
+    let selectedRadiantTier = "전체";
+    let selectedRadiantSort = "rank";
 
     const tierOrder = {
       "S티어": 1,
@@ -263,7 +346,14 @@
       "3티어": "tier-C"
     };
 
-    // 두 영상(실력과운 12/11 + 하논코치 12/6) 교차 검증 데이터
+    const radiantTierClassMap = {
+      "최상위": "tier-S",
+      "상위": "tier-A",
+      "조건부": "tier-B",
+      "후순위": "tier-X"
+    };
+
+    // 유물 데이터 (실력과운 12/11 + 하논코치 12/6 교차검증)
     const artifactData = [
       {
         name: "역병의 보석",
@@ -483,7 +573,7 @@
       }
     ];
 
-    // 영상(실력과운 12/11 + 하논코치 12/6) 조합별 유물 추천 데이터
+    // 조합별 유물 추천 데이터
     const compData = [
       {
         name: "잭스 세라핀",
@@ -590,21 +680,215 @@
       }
     ];
 
+    // 찬란한 아이템 교차검증 데이터 (롤체지지/DAK.GG 19.1c + OP.GG + SeeMeta 19.2)
+    const radiantData = [
+      {
+        name: "찬란한 도적의 장갑",
+        aliases: ["도장", "도적"],
+        tier: "최상위",
+        avgRank: 4.04,
+        top4: "58.77%",
+        winRate: 15.29,
+        games: "6,614판",
+        champs: "파이크, 로크, 스미치, 요네, 그레이브즈",
+        opgg: "#4.02 / 순방 59.2% / 승률 15.2% (109,036판)",
+        seemeta: "#4.00 (483판, 등수 변화 -0.21)",
+        warning: ""
+      },
+      {
+        name: "찬란한 정의의 손길",
+        aliases: ["정손", "정의"],
+        tier: "최상위",
+        avgRank: 4.10,
+        top4: "57.91%",
+        winRate: 15.87,
+        games: "5,279판",
+        champs: "키아나, 그레이브즈, 잭스, 비에고, 이블린",
+        opgg: "#3.92 / 순방 60.7% / 승률 18.0% (56,567판)",
+        seemeta: "",
+        warning: ""
+      },
+      {
+        name: "찬란한 밤의 끝자락",
+        aliases: ["밤끝"],
+        tier: "최상위",
+        avgRank: 4.09,
+        top4: "57.91%",
+        winRate: 16.83,
+        games: "1,984판",
+        champs: "키아나, 그레이브즈, 비에고, 모데카이저, 잭스",
+        opgg: "",
+        seemeta: "#3.92 (153판, 등수 변화 -0.44)",
+        warning: ""
+      },
+      {
+        name: "찬란한 무한의 대검",
+        aliases: ["인피", "무대"],
+        tier: "최상위",
+        avgRank: 4.18,
+        top4: "56.20%",
+        winRate: 16.09,
+        games: "6,608판",
+        champs: "진, 징크스, 제리, 드레이븐, 애쉬",
+        opgg: "#3.93 / 순방 60.3% / 승률 18.9% (70,392판)",
+        seemeta: "#4.11 (396판, 등수 변화 -0.28)",
+        warning: ""
+      },
+      {
+        name: "찬란한 거인의 결의",
+        aliases: ["거결"],
+        tier: "조건부",
+        avgRank: 4.08,
+        top4: "56.62%",
+        winRate: 20.09,
+        games: "2,529판",
+        champs: "잭스, 그레이브즈, 브라이어, 파이크, 모데카이저",
+        opgg: "19.1b #4.30 / 순방 53.8% / 승률 12.9% (23,313판)",
+        seemeta: "#3.84 (176판, 등수 변화 -0.55)",
+        warning: "패치·티어 편차가 커요. 잭스 같은 핵심 브루저·캐리에게 줄 때 1등 포텐셜이 높아요."
+      },
+      {
+        name: "찬란한 스테락의 도전",
+        aliases: ["스테락"],
+        tier: "상위",
+        avgRank: 4.08,
+        top4: "57.42%",
+        winRate: 16.64,
+        games: "2,283판",
+        champs: "그레이브즈, 가렌, 키아나, 야스오, 파이크",
+        opgg: "",
+        seemeta: "",
+        warning: ""
+      },
+      {
+        name: "찬란한 거인 학살자",
+        aliases: ["거학"],
+        tier: "상위",
+        avgRank: 4.09,
+        top4: "58.05%",
+        winRate: 14.05,
+        games: "5,223판",
+        champs: "진, 베인, 케일, 애쉬, 그레이브즈",
+        opgg: "",
+        seemeta: "#4.07 (258판, 등수 변화 -0.26)",
+        warning: ""
+      },
+      {
+        name: "찬란한 피바라기",
+        aliases: ["피바"],
+        tier: "상위",
+        avgRank: 4.17,
+        top4: "55.49%",
+        winRate: 19.48,
+        games: "2,505판",
+        champs: "잭스, 그레이브즈, 모데카이저, 키아나, 파이크",
+        opgg: "",
+        seemeta: "",
+        warning: ""
+      },
+      {
+        name: "찬란한 쇼진의 창",
+        aliases: ["쇼진"],
+        tier: "상위",
+        avgRank: 4.21,
+        top4: "54.57%",
+        winRate: 18.57,
+        games: "5,639판",
+        champs: "잭스, 아리, 제리, 세나, 오로라",
+        opgg: "#4.10 / 순방 56.7% / 승률 18.4% (56,480판)",
+        seemeta: "",
+        warning: ""
+      },
+      {
+        name: "찬란한 푸른 파수꾼",
+        aliases: ["블루"],
+        tier: "상위",
+        avgRank: 4.16,
+        top4: "55.36%",
+        winRate: 18.09,
+        games: "4,760판",
+        champs: "아리, 오로라, 세라핀, 블라디미르, 드레이븐",
+        opgg: "",
+        seemeta: "",
+        warning: ""
+      },
+      {
+        name: "찬란한 이온 충격기",
+        aliases: ["이온"],
+        tier: "상위",
+        avgRank: 4.14,
+        top4: "55.44%",
+        winRate: 17.05,
+        games: "745판",
+        champs: "나서스, 로크, 파이크, 요릭, 레오나",
+        opgg: "",
+        seemeta: "",
+        warning: ""
+      },
+      {
+        name: "찬란한 구인수의 격노검",
+        aliases: ["구인수"],
+        tier: "조건부",
+        avgRank: 4.16,
+        top4: "56.89%",
+        winRate: 12.60,
+        games: "6,048판",
+        champs: "베인, 케일, 징크스, 직스, 모데카이저",
+        opgg: "#4.05 / 순방 59.1% / 승률 14.8% (78,061판)",
+        seemeta: "#4.15 (418판, 등수 변화 -0.16)",
+        warning: "순방률은 무난하지만 1등 승률은 낮은 편이에요."
+      },
+      {
+        name: "찬란한 가고일 돌갑옷",
+        aliases: ["가고일"],
+        tier: "후순위",
+        avgRank: 4.42,
+        top4: "51.44%",
+        winRate: 12.25,
+        games: "6,831판",
+        champs: "쓰레쉬, 요릭, 코부코, 자크, 애니",
+        opgg: "#4.19 / 순방 55.8% / 승률 14.5% (68,791판)",
+        seemeta: "#4.35 (436판, 등수 변화 -0.02)",
+        warning: "공격·브루저 찬란템보다 효율이 낮아 가능하면 다른 템을 우선 고르세요."
+      },
+      {
+        name: "찬란한 워모그의 갑옷",
+        aliases: ["워모그"],
+        tier: "후순위",
+        avgRank: 4.45,
+        top4: "50.94%",
+        winRate: 12.13,
+        games: "4,849판",
+        champs: "쓰레쉬, 요릭, 자크, 쉬바나, 코부코",
+        opgg: "#4.20 / 순방 55.8% / 승률 13.9% (59,122판)",
+        seemeta: "",
+        warning: "롤체지지·OP.GG 모두 하위권이에요."
+      },
+      {
+        name: "찬란한 크라운가드",
+        aliases: ["크라운"],
+        tier: "후순위",
+        avgRank: 4.79,
+        top4: "44.76%",
+        winRate: 9.76,
+        games: "1,783판",
+        champs: "쓰레쉬, 자크, 애니, 요릭, 나서스",
+        opgg: "",
+        seemeta: "",
+        warning: "평균 등수·TOP4·승률 모두 가장 낮아 피하는 것을 추천해요."
+      }
+    ];
+
     function switchTab(tab, clickedBtn) {
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
       clickedBtn.classList.add("active");
 
-      const artifactTab = document.getElementById("artifactTab");
-      const compTab = document.getElementById("compTab");
+      document.getElementById("artifactTab").classList.toggle("hidden", tab !== "artifact");
+      document.getElementById("compTab").classList.toggle("hidden", tab !== "comp");
+      document.getElementById("radiantTab").classList.toggle("hidden", tab !== "radiant");
 
-      if (tab === "artifact") {
-        artifactTab.classList.remove("hidden");
-        compTab.classList.add("hidden");
-      } else {
-        artifactTab.classList.add("hidden");
-        compTab.classList.remove("hidden");
-        renderComps();
-      }
+      if (tab === "comp") renderComps();
+      if (tab === "radiant") renderRadiant();
     }
 
     function clearSearch() {
@@ -615,6 +899,11 @@
     function clearCompSearch() {
       document.getElementById("compSearchInput").value = "";
       renderComps();
+    }
+
+    function clearRadiantSearch() {
+      document.getElementById("radiantSearchInput").value = "";
+      renderRadiant();
     }
 
     function setTierFilter(tier, clickedBtn) {
@@ -629,6 +918,20 @@
       document.querySelectorAll(".filter-btn[data-group='comp']").forEach(btn => btn.classList.remove("active"));
       clickedBtn.classList.add("active");
       renderComps();
+    }
+
+    function setRadiantFilter(tier, clickedBtn) {
+      selectedRadiantTier = tier;
+      document.querySelectorAll(".filter-btn[data-group='radiant']").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      renderRadiant();
+    }
+
+    function setRadiantSort(sortKey, clickedBtn) {
+      selectedRadiantSort = sortKey;
+      document.querySelectorAll(".sort-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      renderRadiant();
     }
 
     function searchArtifact() {
@@ -650,7 +953,7 @@
 
       if (matches.length === 0) {
         resultBox.innerHTML =
-          "<p>조건에 맞는 유물이나 챔피언이 없어. 티어를 '전체'로 바꾸거나 '롤체지지 유물 가이드'에서 확인해 봐!</p>";
+          "<p>조건에 맞는 유물이나 챔피언이 없어. 티어를 '전체'로 바꾸거나 '롤체지지 유물'에서 확인해 봐!</p>";
         return;
       }
 
@@ -724,8 +1027,56 @@
       }).join("");
     }
 
+    function renderRadiant() {
+      const keyword = document.getElementById("radiantSearchInput").value.trim();
+      const resultBox = document.getElementById("radiantResult");
+
+      const matches = radiantData
+        .filter(item => {
+          const matchTier = selectedRadiantTier === "전체" || item.tier === selectedRadiantTier;
+          if (!matchTier) return false;
+          if (!keyword) return true;
+
+          return (
+            item.name.includes(keyword) ||
+            (item.aliases && item.aliases.some(a => a.includes(keyword))) ||
+            item.champs.includes(keyword)
+          );
+        })
+        .sort((a, b) => {
+          if (selectedRadiantSort === "win") {
+            return b.winRate - a.winRate;
+          }
+          return a.avgRank - b.avgRank;
+        });
+
+      if (matches.length === 0) {
+        resultBox.innerHTML = "<p>조건에 맞는 찬란한 아이템이나 챔피언이 없어.</p>";
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(item => {
+        const tierClass = radiantTierClassMap[item.tier] || "";
+        const opggLine = item.opgg ? "<p class='sub-stat'>OP.GG: " + item.opgg + "</p>" : "";
+        const seemetaLine = item.seemeta ? "<p class='sub-stat'>SeeMeta(19.2): " + item.seemeta + "</p>" : "";
+        const warningLine = item.warning ? "<p class='warning'>주의: " + item.warning + "</p>" : "";
+
+        return (
+          "<div class='card'>" +
+            "<h3><span class='tier " + tierClass + "'>" + item.tier + "</span>" + item.name + "</h3>" +
+            "<p class='stat-line'>롤체지지(19.1c): <b>#" + item.avgRank.toFixed(2) + "</b> · TOP4 " + item.top4 + " · 승률 <b>" + item.winRate.toFixed(2) + "%</b> (" + item.games + ")</p>" +
+            opggLine +
+            seemetaLine +
+            "<p class='stat-line'>추천 챔피언: <b>" + item.champs + "</b></p>" +
+            warningLine +
+          "</div>"
+        );
+      }).join("");
+    }
+
     searchArtifact();
     renderComps();
+    renderRadiant();
   </script>
 </body>
 </html>
