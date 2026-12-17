@@ -3,15 +3,19 @@ HTML
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>롤체 유물 추천기</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: sans-serif;
       background: #121826;
       color: #f3f4f6;
       max-width: 720px;
       margin: 24px auto;
-      padding: 0 16px;
+      padding: 0 16px 32px 16px;
     }
     h1 {
       font-size: 22px;
@@ -20,21 +24,21 @@ HTML
     .top-bar {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     input {
       flex: 1;
       min-width: 220px;
-      padding: 10px 12px;
+      padding: 12px;
       border-radius: 8px;
       border: 1px solid #374151;
       background: #1f2937;
       color: #f9fafb;
-      font-size: 15px;
+      font-size: 16px;
     }
     a.guide-link {
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-radius: 8px;
       background: #2563eb;
       color: #ffffff;
@@ -42,6 +46,29 @@ HTML
       font-size: 14px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: #d1d5db;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #ffffff;
+      font-weight: bold;
     }
     .card {
       background: #1f2937;
@@ -53,6 +80,7 @@ HTML
     .card h3 {
       margin: 0 0 8px 0;
       font-size: 17px;
+      line-height: 1.4;
     }
     .tier {
       display: inline-block;
@@ -83,6 +111,22 @@ HTML
       color: #fca5a5;
       font-size: 14px;
     }
+    @media (max-width: 600px) {
+      body {
+        margin: 16px auto;
+        padding: 0 12px 24px 12px;
+      }
+      .top-bar {
+        flex-direction: column;
+      }
+      input, a.guide-link {
+        width: 100%;
+      }
+      .filter-btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -104,9 +148,20 @@ HTML
     </a>
   </div>
 
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setTierFilter('전체', this)">전체</button>
+    <button class="filter-btn" onclick="setTierFilter('S티어', this)">S티어</button>
+    <button class="filter-btn" onclick="setTierFilter('A티어', this)">A티어</button>
+    <button class="filter-btn" onclick="setTierFilter('B티어', this)">B티어</button>
+    <button class="filter-btn" onclick="setTierFilter('C티어', this)">C티어</button>
+    <button class="filter-btn" onclick="setTierFilter('비추천 (피하기)', this)">비추천</button>
+  </div>
+
   <div id="result"></div>
 
   <script>
+    let selectedTier = "전체";
+
     const tierOrder = {
       "S티어": 1,
       "A티어": 2,
@@ -343,17 +398,23 @@ HTML
       }
     ];
 
+    function setTierFilter(tier, clickedBtn) {
+      selectedTier = tier;
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      searchArtifact();
+    }
+
     function searchArtifact() {
       const keyword = document.getElementById("searchInput").value.trim();
       const resultBox = document.getElementById("result");
 
-      if (!keyword) {
-        resultBox.innerHTML = "<p>유물 이름(거드라, 징총) 또는 챔피언 이름(카이사, 잭스, 세라핀)을 입력해 봐.</p>";
-        return;
-      }
-
       const matches = artifactData
         .filter(item => {
+          const matchTier = selectedTier === "전체" || item.tier === selectedTier;
+          if (!matchTier) return false;
+          if (!keyword) return true;
+
           const matchName = item.name.includes(keyword);
           const matchAlias = item.aliases && item.aliases.some(alias => alias.includes(keyword));
           const matchChampion = item.builds && item.builds.some(b => b.champion.includes(keyword));
@@ -363,7 +424,7 @@ HTML
 
       if (matches.length === 0) {
         resultBox.innerHTML =
-          "<p>일치하는 유물이나 챔피언이 없어. 오른쪽 '롤체지지 유물 가이드'에서 확인해 봐!</p>";
+          "<p>조건에 맞는 유물이나 챔피언이 없어. 티어를 '전체'로 바꾸거나 '롤체지지 유물 가이드'에서 확인해 봐!</p>";
         return;
       }
 
@@ -373,7 +434,7 @@ HTML
         const buildLines = artifact.builds.length > 0
           ? artifact.builds.map(b => {
               const itemsText = b.items.length > 0 ? b.items.join(" + ") : "영상에서 나머지 템 미언급";
-              const isChampMatch = b.champion.includes(keyword);
+              const isChampMatch = keyword && b.champion.includes(keyword);
               const champHtml = isChampMatch
                 ? "<b class='match-champ'>" + b.champion + " (검색 일치)</b>"
                 : "<b>" + b.champion + "</b>";
