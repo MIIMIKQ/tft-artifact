@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -21,21 +20,57 @@ HTML
       font-size: 22px;
       margin-bottom: 12px;
     }
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: #d1d5db;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #052e16;
+      font-weight: bold;
+    }
     .top-bar {
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
-    input {
+    .search-wrap {
       flex: 1;
       min-width: 220px;
+      display: flex;
+      gap: 6px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
       padding: 12px;
       border-radius: 8px;
       border: 1px solid #374151;
       background: #1f2937;
       color: #f9fafb;
       font-size: 16px;
+    }
+    button.clear-btn {
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #374151;
+      color: #f3f4f6;
+      font-size: 15px;
+      cursor: pointer;
     }
     a.guide-link {
       padding: 12px 14px;
@@ -106,10 +141,18 @@ HTML
     .match-champ {
       color: #fde047;
     }
+    .note {
+      margin: 8px 0 0 0;
+      color: #93c5fd;
+      font-size: 14px;
+    }
     .warning {
       margin: 8px 0 0 0;
       color: #fca5a5;
       font-size: 14px;
+    }
+    .hidden {
+      display: none;
     }
     @media (max-width: 600px) {
       body {
@@ -119,7 +162,7 @@ HTML
       .top-bar {
         flex-direction: column;
       }
-      input, a.guide-link {
+      .search-wrap, a.guide-link {
         width: 100%;
       }
       .filter-btn {
@@ -132,35 +175,71 @@ HTML
 <body>
   <h1>롤체 유물 추천기</h1>
 
-  <div class="top-bar">
-    <input
-      id="searchInput"
-      type="text"
-      placeholder="유물 이름, 줄임말, 챔피언 이름 (예: 거드라, 카이사, 잭스)"
-      oninput="searchArtifact()"
-    >
-    <a
-      class="guide-link"
-      href="https://lolchess.gg/items/set19?ui=guide&type=artifact&hl=ko"
-      target="_blank"
-    >
-      롤체지지 유물 가이드
-    </a>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('artifact', this)">유물 / 챔피언 검색</button>
+    <button class="tab-btn" onclick="switchTab('comp', this)">조합별 유물 추천</button>
   </div>
 
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="setTierFilter('전체', this)">전체</button>
-    <button class="filter-btn" onclick="setTierFilter('S티어', this)">S티어</button>
-    <button class="filter-btn" onclick="setTierFilter('A티어', this)">A티어</button>
-    <button class="filter-btn" onclick="setTierFilter('B티어', this)">B티어</button>
-    <button class="filter-btn" onclick="setTierFilter('C티어', this)">C티어</button>
-    <button class="filter-btn" onclick="setTierFilter('비추천 (피하기)', this)">비추천</button>
+  <!-- 탭 1: 유물 / 챔피언 검색 -->
+  <div id="artifactTab">
+    <div class="top-bar">
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="유물 이름, 줄임말, 챔피언 이름 (예: 거드라, 카이사)"
+          oninput="searchArtifact()"
+        >
+        <button class="clear-btn" onclick="clearSearch()">✕</button>
+      </div>
+      <a
+        class="guide-link"
+        href="https://lolchess.gg/items/set19?ui=guide&type=artifact&hl=ko"
+        target="_blank"
+      >
+        롤체지지 유물 가이드
+      </a>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-group="artifact" onclick="setTierFilter('전체', this)">전체</button>
+      <button class="filter-btn" data-group="artifact" onclick="setTierFilter('S티어', this)">S티어</button>
+      <button class="filter-btn" data-group="artifact" onclick="setTierFilter('A티어', this)">A티어</button>
+      <button class="filter-btn" data-group="artifact" onclick="setTierFilter('B티어', this)">B티어</button>
+      <button class="filter-btn" data-group="artifact" onclick="setTierFilter('C티어', this)">C티어</button>
+      <button class="filter-btn" data-group="artifact" onclick="setTierFilter('비추천 (피하기)', this)">비추천</button>
+    </div>
+
+    <div id="result"></div>
   </div>
 
-  <div id="result"></div>
+  <!-- 탭 2: 조합별 유물 추천 -->
+  <div id="compTab" class="hidden">
+    <div class="top-bar">
+      <div class="search-wrap">
+        <input
+          id="compSearchInput"
+          type="text"
+          placeholder="조합, 챔피언, 유물 이름 (예: 잭스, 키아나, 거드라)"
+          oninput="renderComps()"
+        >
+        <button class="clear-btn" onclick="clearCompSearch()">✕</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-group="comp" onclick="setCompTierFilter('전체', this)">전체</button>
+      <button class="filter-btn" data-group="comp" onclick="setCompTierFilter('1티어', this)">1티어</button>
+      <button class="filter-btn" data-group="comp" onclick="setCompTierFilter('2티어', this)">2티어</button>
+      <button class="filter-btn" data-group="comp" onclick="setCompTierFilter('3티어', this)">3티어</button>
+    </div>
+
+    <div id="compResult"></div>
+  </div>
 
   <script>
     let selectedTier = "전체";
+    let selectedCompTier = "전체";
 
     const tierOrder = {
       "S티어": 1,
@@ -176,6 +255,12 @@ HTML
       "B티어": "tier-B",
       "C티어": "tier-C",
       "비추천 (피하기)": "tier-X"
+    };
+
+    const compTierClassMap = {
+      "1티어": "tier-S",
+      "2티어": "tier-A",
+      "3티어": "tier-C"
     };
 
     // 두 영상(실력과운 12/11 + 하논코치 12/6) 교차 검증 데이터
@@ -398,11 +483,152 @@ HTML
       }
     ];
 
+    // 영상(실력과운 12/11 + 하논코치 12/6) 조합별 유물 추천 데이터
+    const compData = [
+      {
+        name: "잭스 세라핀",
+        tier: "1티어",
+        picks: [
+          { champion: "잭스", artifacts: ["새벽 심장", "리치베인", "승천의 부적", "마법사의 최후"] },
+          { champion: "세라핀", artifacts: ["역병의 보석"] }
+        ],
+        note: "잘 쓰는 유물이 많아 유물 증강을 골라도 손해 볼 일이 거의 없어요.",
+        warning: ""
+      },
+      {
+        name: "카이사 드레이븐",
+        tier: "1티어",
+        picks: [
+          { champion: "카이사", artifacts: ["거대한 히드라(거드라)", "도박꾼의 칼날(도칼)", "명멸검"] },
+          { champion: "드레이븐", artifacts: ["은빛 여명", "황금 징수의 총(징총)"] }
+        ],
+        note: "유물 증강과 궁합이 좋은 1티어 조합이에요.",
+        warning: ""
+      },
+      {
+        name: "그브 베인",
+        tier: "1티어",
+        picks: [
+          { champion: "그레이브즈(그브)", artifacts: ["거대한 히드라(거드라)", "지옥불 손도끼"] },
+          { champion: "베인", artifacts: ["거대한 히드라(거드라)", "승천의 부적", "도박꾼의 칼날(도칼)"] }
+        ],
+        note: "",
+        warning: "베인은 스태틱처럼 안 맞는 유물이 꽤 있어 유물은 그브에게 주는 게 더 편해요."
+      },
+      {
+        name: "키아나 리롤",
+        tier: "1티어",
+        picks: [
+          { champion: "키아나", artifacts: ["생선 대가리", "은빛 여명", "황금 징수의 총(징총)", "고속 연사포(고연포)", "방한 장갑"] }
+        ],
+        note: "유효 유물이 5개나 돼서 유물 증강과 가장 잘 맞는 덱이에요.",
+        warning: ""
+      },
+      {
+        name: "애쉬 리롤",
+        tier: "1티어",
+        picks: [
+          { champion: "애쉬", artifacts: ["거대한 히드라(거드라)", "황금 징수의 총(징총)", "명멸검"] },
+          { champion: "룰루", artifacts: ["영원한 서약", "새벽 심장"] }
+        ],
+        note: "",
+        warning: ""
+      },
+      {
+        name: "세나 (은빛 여명 특화 - 하논코치 추천)",
+        tier: "1티어",
+        picks: [
+          { champion: "세나", artifacts: ["은빛 여명 + 푸른 파수꾼(블루) 필수"] }
+        ],
+        note: "하논코치 영상에서 은빛 여명 + 블루 조합 시 0티어급으로 소개한 조합이에요.",
+        warning: "은빛 여명과 블루가 없으면 효율이 크게 떨어져요."
+      },
+      {
+        name: "아리",
+        tier: "2티어",
+        picks: [
+          { champion: "아리", artifacts: ["새벽 심장(새심)", "마나무네", "역병의 보석", "영원한 서약"] }
+        ],
+        note: "",
+        warning: "알룬에게 새벽 심장이나 마나무네를 주면 등수가 오히려 떨어지니 꼭 아리에게 주세요."
+      },
+      {
+        name: "진",
+        tier: "2티어",
+        picks: [
+          { champion: "진", artifacts: ["황금 징수의 총(징총)", "생선 대가리"] }
+        ],
+        note: "",
+        warning: "은빛 여명, 명멸검은 진에게 주면 등수가 많이 떨어져요."
+      },
+      {
+        name: "하이퍼팝 리롤",
+        tier: "2티어",
+        picks: [
+          { champion: "직스", artifacts: ["스태틱의 단검", "리치베인", "명멸검", "도박꾼의 칼날(도칼)"] }
+        ],
+        note: "",
+        warning: ""
+      },
+      {
+        name: "오로라 로크",
+        tier: "3티어",
+        picks: [
+          { champion: "로크", artifacts: ["리치베인"] }
+        ],
+        note: "",
+        warning: "유효 유물이 1개뿐이라 유물 증강은 웬만하면 넘기는 것을 추천해요."
+      },
+      {
+        name: "재즈 케일",
+        tier: "3티어",
+        picks: [
+          { champion: "케일", artifacts: ["스태틱의 단검"] }
+        ],
+        note: "",
+        warning: "유효 유물이 1개뿐이라 유물 증강은 웬만하면 넘기는 것을 추천해요."
+      }
+    ];
+
+    function switchTab(tab, clickedBtn) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+
+      const artifactTab = document.getElementById("artifactTab");
+      const compTab = document.getElementById("compTab");
+
+      if (tab === "artifact") {
+        artifactTab.classList.remove("hidden");
+        compTab.classList.add("hidden");
+      } else {
+        artifactTab.classList.add("hidden");
+        compTab.classList.remove("hidden");
+        renderComps();
+      }
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      searchArtifact();
+    }
+
+    function clearCompSearch() {
+      document.getElementById("compSearchInput").value = "";
+      renderComps();
+    }
+
     function setTierFilter(tier, clickedBtn) {
       selectedTier = tier;
-      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      document.querySelectorAll(".filter-btn[data-group='artifact']").forEach(btn => btn.classList.remove("active"));
       clickedBtn.classList.add("active");
       searchArtifact();
+    }
+
+    function setCompTierFilter(tier, clickedBtn) {
+      selectedCompTier = tier;
+      document.querySelectorAll(".filter-btn[data-group='comp']").forEach(btn => btn.classList.remove("active"));
+      clickedBtn.classList.add("active");
+      renderComps();
     }
 
     function searchArtifact() {
@@ -456,7 +682,50 @@ HTML
       }).join("");
     }
 
+    function renderComps() {
+      const keyword = document.getElementById("compSearchInput").value.trim();
+      const resultBox = document.getElementById("compResult");
+
+      const matches = compData.filter(comp => {
+        const matchTier = selectedCompTier === "전체" || comp.tier === selectedCompTier;
+        if (!matchTier) return false;
+        if (!keyword) return true;
+
+        const matchName = comp.name.includes(keyword);
+        const matchPick = comp.picks.some(p =>
+          p.champion.includes(keyword) || p.artifacts.some(a => a.includes(keyword))
+        );
+        return matchName || matchPick;
+      });
+
+      if (matches.length === 0) {
+        resultBox.innerHTML = "<p>조건에 맞는 조합이 없어. 티어를 '전체'로 바꿔 봐!</p>";
+        return;
+      }
+
+      resultBox.innerHTML = matches.map(comp => {
+        const tierClass = compTierClassMap[comp.tier] || "";
+
+        const pickLines = comp.picks.map(p =>
+          "<li><b>" + p.champion + "</b> : " + p.artifacts.join(", ") + "</li>"
+        ).join("");
+
+        const noteLine = comp.note ? "<p class='note'>참고: " + comp.note + "</p>" : "";
+        const warningLine = comp.warning ? "<p class='warning'>주의: " + comp.warning + "</p>" : "";
+
+        return (
+          "<div class='card'>" +
+            "<h3><span class='tier " + tierClass + "'>" + comp.tier + "</span>" + comp.name + "</h3>" +
+            "<ul>" + pickLines + "</ul>" +
+            noteLine +
+            warningLine +
+          "</div>"
+        );
+      }).join("");
+    }
+
     searchArtifact();
+    renderComps();
   </script>
 </body>
 </html>
